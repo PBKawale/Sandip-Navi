@@ -1,108 +1,113 @@
-# 🧭 SandipNav
+# 🗺️ GeoViewer — Outdoor Map Explorer
 
-A smart campus navigation system built to help students, visitors, and staff find their way around a campus with ease. SandipNav combines interactive maps, indoor/outdoor routing, location-based guidance, and a modern web interface to make navigation simple and efficient.
-
-![Campus Navigation](https://img.shields.io/badge/Status-Active-brightgreen)
-![React](https://img.shields.io/badge/React-18-61DAFB)
-![Vite](https://img.shields.io/badge/Vite-5-646CFF)
-![Node.js](https://img.shields.io/badge/Node.js-Express-339933)
+A modular React + Leaflet app that renders GeoJSON outdoor maps with color-coded features and real-time GPS tracking.
 
 ---
 
-# 🔗 SandipNav Website
-https://sandip-navigator.netlify.app/
+## 🚀 Quick Start
 
----
+```bash
+# 1. Install dependencies
+npm install
 
-## ✨ Features
+# 2. Start dev server
+npm run dev
 
-- 🗺️ Interactive campus map with route visualization
-- 🏢 Indoor and outdoor navigation support
-- 📍 Live user location tracking
-- 🔎 Search for buildings, rooms, and destinations
-- 🧭 Hybrid route planning for seamless movement
-- 📱 Responsive design for desktop and mobile
-- 🔐 Authentication flow for users
-- 📦 Backend support with local data storage
-
----
-
-## 🏗️ Tech Stack
-
-### Frontend
-- React
-- Vite
-- Leaflet / React Leaflet
-- Tailwind CSS
-- Framer Motion
-
-### Backend
-- Node.js
-- Express-style server setup
-- JSON-based storage
+# 3. Open http://localhost:5173
+```
 
 ---
 
 ## 📁 Project Structure
 
-```bash
-client/      # Frontend application
-server/      # Backend services
-QR_Codes/    # QR-related assets
+```
+src/
+├── components/
+│   ├── Map/
+│   │   ├── MapContainer.jsx      ← Root map wrapper + orchestrator
+│   │   ├── GeoJsonLayer.jsx      ← Renders GeoJSON with colors + hover + click
+│   │   └── FeatureLegend.jsx     ← Collapsible color legend (bottom-left)
+│   ├── Location/
+│   │   ├── UserLocationMarker.jsx ← Pulsing GPS dot + accuracy circle
+│   │   └── LocateMeButton.jsx    ← Single button → flyTo user location
+│   ├── Popup/
+│   │   └── FeaturePopup.jsx      ← Slide-in panel showing feature properties
+│   └── UI/
+│       └── LoadingOverlay.jsx    ← Shown during data/map load
+├── hooks/
+│   ├── useGeoJson.js             ← Fetches + parses GeoJSON file
+│   └── useGeolocation.js         ← Continuous GPS tracking via watchPosition
+├── utils/
+│   ├── colorMapper.js            ← Feature type → color mapping (extend here!)
+│   └── geojsonLoader.js          ← fetch + bounding box calculation
+├── assets/
+│   └── data.geojson              ← Your GeoJSON file (replace with yours)
+├── App.jsx
+└── main.jsx
 ```
 
 ---
 
-## 🚀 Getting Started
+## 🎨 Adding New Feature Colors
 
-### 1) Clone the repository
+Edit `src/utils/colorMapper.js`:
 
-```bash
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
+```js
+export const COLOR_MAP = {
+  building:  { fill: "#E8531A", stroke: "#C0390A", label: "Building" },
+  park:      { fill: "#22C55E", stroke: "#16A34A", label: "Park / Garden" },
+  road:      { fill: "#94A3B8", stroke: "#64748B", label: "Road" },
+  // 👇 Add your own types here:
+  school:    { fill: "#F97316", stroke: "#EA580C", label: "School" },
+  hospital:  { fill: "#EC4899", stroke: "#DB2777", label: "Hospital" },
+};
 ```
 
-### 2) Run the frontend
-
-```bash
-cd client
-npm install
-npm run dev
-```
-
-Open http://localhost:5173 in your browser.
-
-### 3) Run the backend
-
-```bash
-cd ../server
-npm install
-npm run dev
+GeoJSON features need a `type` property that matches:
+```json
+{ "properties": { "type": "school", "name": "Lincoln High" } }
 ```
 
 ---
 
-## 🔧 Usage
+## 🔌 Swapping in Your GeoJSON
 
-- Open the web app and choose your destination
-- Use the map interface to explore the campus
-- Follow the generated route for guided navigation
-- Switch between indoor and outdoor navigation as needed
-
----
-
-## 📌 Why This Project Matters
-
-SandipNav is designed to make campus movement more convenient and user-friendly. Whether it is for students arriving for classes or visitors locating a building, the project aims to provide a smooth navigation experience.
+1. Drop your `.geojson` file into `src/assets/`
+2. Update the URL in `App.jsx`:
+```jsx
+<MapContainer geojsonUrl="/src/assets/YOUR_FILE.geojson" />
+```
 
 ---
 
-## 📄 License
+## ✨ Features
 
-This project is open-source and available under the MIT License.
+| Feature | Details |
+|---|---|
+| 🗺️ Dark map tiles | CartoDB Dark Matter (free, no API key) |
+| 🎨 Color-coded layers | Buildings, Parks, Roads, Water, Parking |
+| 🖱️ Hover highlight | Feature brightens + tooltip on hover |
+| 🖱️ Click popup | Slide-in panel with all feature properties |
+| 📍 Live GPS | `watchPosition` — updates in real time |
+| 💡 Pulsing dot | Animated blue GPS marker + accuracy circle |
+| 🎯 Locate button | Fly to your GPS position at zoom 17 |
+| 📋 Legend | Collapsible floating legend |
+| ⚡ Error handling | GPS denied, GeoJSON 404, invalid format |
 
 ---
 
-## 👤 Author
+## 🏗️ Tech Stack
 
-Built with passion for smarter and easier campus navigation.
+- **React 18** — functional components + hooks only
+- **Leaflet 1.9** — via CDN (no npm install needed for Leaflet)
+- **Vite 5** — lightning-fast dev server
+- No Redux, no extra dependencies
+
+---
+
+## 📦 Build for Production
+
+```bash
+npm run build
+# Output in /dist — deploy to Netlify, Vercel, or any static host
+```
