@@ -1,0 +1,35 @@
+What this project is:
+- This is a campus navigation website.
+- It helps a user move outside between buildings and inside buildings across rooms and floors.
+- It works like one navigation assistant, even though indoor and outdoor movement are handled differently.
+
+What the main parts do:
+- `src/pages` and `src/routes` are the screens users open, like Home, Map, Scan, About, and Features.
+- `src/components` contains reusable pieces like maps, buttons, cards, and route displays.
+- `src/indoor` stores indoor building layouts, room positions, and floor renderers.
+- `src/data` stores master reference data such as building details and floor transitions.
+- `src/utils` and `src/hooks` contain the main decision-making logic.
+
+How the app thinks:
+- The app converts buildings, rooms, exits, and stairs into a graph.
+- A graph means places are treated like points connected by possible paths.
+- The main algorithm used is Dijkstra's algorithm.
+- Dijkstra's algorithm finds the shortest valid path from the start point to the destination.
+- For indoor travel, it chooses room-to-room and floor-to-floor paths.
+- For outdoor travel, it uses campus map data and route logic.
+- The planner then breaks one long journey into small steps called legs.
+- Example legs: walk inside a building, take stairs, exit a building, walk outside, enter another building.
+
+How the app shows the journey:
+- Indoor views show floor plans and highlighted paths.
+- Outdoor views show the campus map and route lines.
+
+How a normal user can use it:
+1. Open the landing page.
+2. Choose Map, Indoor Navigation, or Scan.
+3. If using scan, point the camera at a building QR code.
+4. If using navigation, select the starting place and destination.
+
+Why this codebase matters:
+- It joins map data, indoor floor data, and route planning in one system.
+- It is designed to make campus navigation easier, faster, and more accurate for students and visitors.

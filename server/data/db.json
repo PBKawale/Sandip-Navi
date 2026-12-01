@@ -1,0 +1,15 @@
+{
+  "users": [
+    {
+      "id": "5f8641d3-9433-4a57-bc9e-ab69bb6ee747",
+      "name": "Admin",
+      "email": "admin@sandip.local",
+      "role": "admin",
+      "createdAt": "2026-06-28T06:44:21.045Z",
+      "passwordHash": "ae86ab9981bd31fcb6ecc89785cb9d8d965e71e317606469ed379b6e0a509be4",
+      "passwordSalt": "9fd42e9124cb8e64cf951793807d0c6f",
+      "passwordIterations": 120000
+    }
+  ],
+  "data": []
+}
