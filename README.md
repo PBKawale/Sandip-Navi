@@ -1,4 +1,4 @@
-# 🧭 SandipNav
+# 🧭 SandipNavi
 
 A smart campus navigation system built to help students, visitors, and staff find their way around a campus with ease. SandipNav combines interactive maps, indoor/outdoor routing, location-based guidance, and a modern web interface to make navigation simple and efficient.
 
